@@ -1,8 +1,66 @@
 # roers
 
-A rust library for preparing expanded transcriptome references for quantification with [`alevin-fry`](https://alevin-fry.readthedocs.io/en/latest/).
+[![crates.io](https://img.shields.io/crates/v/roers.svg)](https://crates.io/crates/roers)
 
-To use outside of simpleaf, follow the following help message:
+A Rust library and command-line tool for preparing *augmented* transcriptome
+references for quantification with [`alevin-fry`](https://alevin-fry.readthedocs.io/en/latest/)
+and [`simpleaf`](https://github.com/COMBINE-lab/simpleaf).
+
+Given a genome FASTA and a GTF/GFF3 annotation, `roers` writes a FASTA of spliced
+transcripts, optionally augmented with additional sequence, plus the
+transcript-to-gene (`t2g`) mapping the downstream tools need.
+
+## Augmentation types
+
+Pick these with `-a` (comma-separated; short forms in parentheses):
+
+| Type | Short | What it adds |
+|---|---|---|
+| `intronic` | `i` | Merged intronic sequence per gene, with read-length-aware flanks. Spliced + intronic is the *splici* reference used for USA-mode quantification. |
+| `gene-body` | `g` | The full genomic span of each gene, introns included. |
+| `transcript-body` | `t` | The full genomic span of each transcript, introns included. Emitted with a `-T` suffix on the transcript id. |
+
+With no `-a`, only spliced transcripts are written.
+
+## Installing
+
+As a tool:
+
+```bash
+cargo install roers
+```
+
+As a library:
+
+```toml
+[dependencies]
+roers = "0.5"
+```
+
+## Using it as a library
+
+The entire API is [`AugRefOpts`] and [`make_ref`]. `AugRefOpts` derives clap's
+`Args`, so it doubles as the CLI options struct:
+
+```rust
+use roers::{AugRefOpts, AugType};
+use std::path::PathBuf;
+
+# fn run(opts: AugRefOpts) -> anyhow::Result<()> {
+roers::make_ref(opts)?;
+# Ok(())
+# }
+```
+
+## Output
+
+* `<prefix>_ref.fa` — the reference FASTA
+* `t2g.tsv` or `t2g_3col.tsv` — the transcript-to-gene map (three columns, with a
+  spliced/unspliced/ambiguous status, whenever augmentation is requested)
+* `gene_id_to_name.tsv` — gene id to gene name
+* `<prefix>_make-ref.json` — the exact options used, for provenance
+
+## Command-line help
 
 ```bash
 build the (expanded) reference index
@@ -50,3 +108,13 @@ Extra Unspliced Sequence File:
       --extra-unspliced <EXTRA_UNSPLICED>  The path to an extra unspliced sequence fasta file
 
 ```
+## Related projects
+
+- [grangers](https://github.com/COMBINE-lab/grangers) — the annotation parsing and
+  range algebra underneath `roers`.
+- [simpleaf](https://github.com/COMBINE-lab/simpleaf) — wraps `roers` as part of
+  its end-to-end single-cell workflow.
+
+## License
+
+BSD 3-Clause; see [LICENSE](LICENSE).

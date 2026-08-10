@@ -1,3 +1,34 @@
+//! `roers` prepares *augmented* transcriptome references for quantification with
+//! [alevin-fry] and [simpleaf].
+//!
+//! Given a genome FASTA and a GTF/GFF3 annotation, it writes a FASTA of spliced
+//! transcripts — optionally augmented with intronic, gene-body or
+//! transcript-body sequence — along with the transcript-to-gene (`t2g`) map the
+//! downstream tools consume.
+//!
+//! The whole API is [`AugRefOpts`] and [`make_ref`]. `AugRefOpts` derives clap's
+//! `Args`, so the same struct serves as both the library configuration and the
+//! command-line options:
+//!
+//! ```no_run
+//! # fn run(opts: roers::AugRefOpts) -> anyhow::Result<()> {
+//! roers::make_ref(opts)?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! The augmentation types are described by [`AugType`]: `Intronic` (spliced +
+//! intronic is the *splici* reference used for USA-mode quantification),
+//! `GeneBody` and `TranscriptBody`.
+//!
+//! Annotation parsing and range algebra come from [grangers]; note that `roers`
+//! consumes `polars` and `noodles` through that crate's re-exports rather than
+//! declaring its own, so the versions cannot drift apart.
+//!
+//! [alevin-fry]: https://github.com/COMBINE-lab/alevin-fry
+//! [simpleaf]: https://github.com/COMBINE-lab/simpleaf
+//! [grangers]: https://github.com/COMBINE-lab/grangers
+
 use anyhow::Context;
 use clap::builder::{PossibleValuesParser, TypedValueParser};
 // polars and noodles come from grangers' re-exports rather than our own

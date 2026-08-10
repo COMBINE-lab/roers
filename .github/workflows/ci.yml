@@ -43,6 +43,23 @@ jobs:
       # requirement, so the published crate was built against a different
       # grangers than every local build -- and eventually stopped compiling.
       # Fail loudly if a git or path dependency ever comes back.
+      # The ecosystem standardises on the pure-Rust `zlib-rs` flate2 backend (see
+      # the note in Cargo.toml). Assert that is what we resolve, and that no C
+      # zlib -- which would need a system library or cmake -- crept back in.
+      - name: Assert the flate2 backend is zlib-rs
+        shell: bash
+        run: |
+          cargo tree -e normal > tree.txt
+          if ! grep -qE '\bzlib-rs v[0-9]' tree.txt; then
+            echo "::error::zlib-rs is not in the dependency tree; the flate2 backend pin was lost"
+            exit 1
+          fi
+          if grep -qE 'libz-ng-sys|libz-sys|cloudflare-zlib-sys' tree.txt; then
+            echo "::error::a C zlib backend crept into the dependency tree"
+            grep -E 'libz-ng-sys|libz-sys|cloudflare-zlib-sys' tree.txt
+            exit 1
+          fi
+
       - name: Assert dependencies are all from crates.io
         shell: bash
         run: |

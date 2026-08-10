@@ -37,6 +37,12 @@ clap = { version = "4.6.6", features = ["derive", "wrap_help", "cargo"] }
 # -- so declaring our own copies here risks resolving a different version and
 # getting "expected `DataFrame`, found `DataFrame`". Use the re-exports instead.
 grangers = "0.6"
+# roers does not compress or decompress anything itself; this dependency exists
+# solely to pin the flate2 backend for the whole graph (grangers, noodles,
+# polars-io). The alevin-fry ecosystem standardises on the pure-Rust `zlib-rs`,
+# which needs no system library and no cmake. Without an explicit request here,
+# the backend would depend on whatever the rest of the graph happened to enable.
+flate2 = { version = "1.1.9", default-features = false, features = ["zlib-rs"] }
 peak_alloc = "0.3.0"
 tracing = "0.1.41"
 tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }

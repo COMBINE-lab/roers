@@ -2,6 +2,7 @@
 name = "roers"
 version = "0.4.0"
 edition = "2021"
+rust-version = "1.88"
 authors = ["Dongze He <dhe17@umd.edu>", "Rob Patro <rob@cs.umd.edu>"]
 description = "A tool to prepare augmented annotations for single-cell RNA-seq analysis."
 license-file = "LICENSE"
@@ -12,7 +13,6 @@ include = [
   "/src/lib/lib.rs",
   "/src/main.rs",
   "/Cargo.toml",
-  "/Cargo.lock",
   "/README.md",
   "/LICENSE",
 ]
@@ -29,25 +29,18 @@ name = "roers"
 path = "src/lib/lib.rs"
 
 [dependencies]
-anyhow = "1.0.95"
-clap = { version = "4.5.27", features = ["derive", "wrap_help", "cargo"] }
-grangers = { git = "https://github.com/COMBINE-lab/grangers.git", branch = "dev", version = "0.5.0" }
-polars = { version = "0.45.1", features = [
-  "lazy",
-  "dataframe_arithmetic",
-  "checked_arithmetic",
-  "rows",
-  "dtype-struct",
-  "dtype-categorical",
-  "list_eval",
-  "concat_str",
-  "strings",
-] }
-peak_alloc = "0.2.1"
+anyhow = "1.0"
+clap = { version = "4.6.6", features = ["derive", "wrap_help", "cargo"] }
+# NOTE: grangers re-exports the exact `polars` and `noodles` it was built against
+# (`grangers::polars`, `grangers::noodles`). Both types cross the grangers API
+# boundary -- `Grangers::df` is a `DataFrame`, sequences are `noodles::fasta::Record`
+# -- so declaring our own copies here risks resolving a different version and
+# getting "expected `DataFrame`, found `DataFrame`". Use the re-exports instead.
+grangers = "0.6"
+peak_alloc = "0.3.0"
 tracing = "0.1.41"
 tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
-noodles = { version = "0.90.0", features = ["gtf", "gff", "fasta", "core"] }
-serde = { version = "1.0.217", features = ["derive"] }
-serde_json = "1.0.137"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
 itertools = "0.14.0"
-xxhash-rust = { version = "0.8.15", features = ["xxh3"] }
+xxhash-rust = { version = "0.8.18", features = ["xxh3"] }

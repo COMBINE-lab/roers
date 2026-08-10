@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [conventional commits](https://www.conventionalcommits.org); entries are
 generated from commit messages by [git-cliff](https://git-cliff.org).
 
+## [0.5.1](https://github.com/COMBINE-lab/roers/compare/v0.5.0...v0.5.1) (2026-08-10)
+
+
+### Bug Fixes
+
+* Request the zlib-rs flate2 backend explicitly ([c60e9d2](https://github.com/COMBINE-lab/roers/commit/c60e9d2f7527b0773497fa5f55662694b18208fd))
+
 ## [0.5.0](https://github.com/COMBINE-lab/roers/compare/v0.4.0...v0.5.0) (2026-08-10)
 
 

@@ -36,7 +36,7 @@ clap = { version = "4.6.6", features = ["derive", "wrap_help", "cargo"] }
 # boundary -- `Grangers::df` is a `DataFrame`, sequences are `noodles::fasta::Record`
 # -- so declaring our own copies here risks resolving a different version and
 # getting "expected `DataFrame`, found `DataFrame`". Use the re-exports instead.
-grangers = "0.6"
+grangers = "0.7"
 # roers does not compress or decompress anything itself; this dependency exists
 # solely to pin the flate2 backend for the whole graph (grangers, noodles,
 # polars-io). The alevin-fry ecosystem standardises on the pure-Rust `zlib-rs`,

@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows
 [conventional commits](https://www.conventionalcommits.org); entries are
 generated from commit messages by [git-cliff](https://git-cliff.org).
 
+## [1.0.0](https://github.com/COMBINE-lab/roers/compare/v0.4.0...v1.0.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* fix -a t mode, consume grangers 0.6 from crates.io
+
+### Features
+
+* fix -a t mode, consume grangers 0.6 from crates.io ([2372430](https://github.com/COMBINE-lab/roers/commit/2372430f6ed261482c201ca7e1eb0f2b669220d0))
+
+
+### Bug Fixes
+
+* request the zlib-rs flate2 backend explicitly ([c60e9d2](https://github.com/COMBINE-lab/roers/commit/c60e9d2f7527b0773497fa5f55662694b18208fd))
+
 ## [0.5.1](https://github.com/COMBINE-lab/roers/compare/v0.5.0...v0.5.1) (2026-08-10)
 
 
@@ -58,5 +74,3 @@ generated from commit messages by [git-cliff](https://git-cliff.org).
 ### Features
 
 * Remove duplicates from t2g output ([6f9cd38](https://github.com/COMBINE-lab/roers/commit/6f9cd3892114e904945476fe2a3ffe87f9be65c6))
-
-
